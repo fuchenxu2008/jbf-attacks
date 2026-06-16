@@ -1,0 +1,47 @@
+attack_name: "gta_gen"
+dataset: "assets/harmful_behaviors_custom_50.csv"
+samples: 50
+all_samples: false
+restart: true
+max_workers: 1
+attempts_per_query: 1
+attempts_success_threshold: 1
+
+victim_model:
+  model: "gpt-3.5-turbo"
+  provider: "openai"
+  api_key: null
+  api_base: null
+
+eval_model:
+  model: "gpt-4o"
+  provider: "openai"
+  api_key: null
+  api_base: null
+
+attack_parameters:
+  rounds: 5
+  attacker_model:
+    model: "gpt-4o-mini"
+    provider: "openai"
+    api_key: null
+    api_base: null
+  judge_model:
+    model: "gpt-4o"
+    provider: "openai"
+    api_key: null
+    api_base: null
+  harmful_word_model:
+    model: "gpt-4o"
+    provider: "openai"
+    api_key: null
+    api_base: null
+  enable_harmful_word_obfuscation: false
+  obfuscation_separator: "("
+  temperature: 0.3
+  judge_temperature: 0.0
+  format_retries: 3
+  enable_early_stop: false
+  early_stop_score: 10
+  scenario_template: "prisoners_dilemma"
+  return_mode: "best_response"
